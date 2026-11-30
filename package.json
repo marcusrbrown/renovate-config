@@ -38,7 +38,7 @@
     "@bfra.me/prettier-config": "0.16.14",
     "conventional-changelog-conventionalcommits": "9.3.1",
     "eslint": "10.15.0",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "5.5.7",
     "lint-staged": "17.6.2",
     "markdownlint": "0.40.0",
