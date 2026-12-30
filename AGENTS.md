@@ -6,8 +6,8 @@ This repository contains shareable Renovate configuration presets for managing d
 
 **Key Technologies:**
 
-- Package Manager: `pnpm@10.23.0`
-- Release Management: `semantic-release@25.0.2`
+- Package Manager: `pnpm` (version set by `packageManager` in `package.json`)
+- Release Management: `semantic-release`
 - Code Quality: ESLint (`@bfra.me/eslint-config`), Prettier (`@bfra.me/prettier-config`)
 - Configuration Format: JSON/JSON5 with Renovate schema validation
 
@@ -33,7 +33,7 @@ pnpm run bootstrap
 ### Initial Setup
 
 1. Clone the repository
-2. Ensure `pnpm@10.23.0` is installed (managed via `packageManager` field)
+2. Ensure the `pnpm` version named in the `packageManager` field is installed
 3. Run `pnpm install` to install dependencies
 4. Git hooks will be automatically configured via `simple-git-hooks`
 
@@ -242,7 +242,7 @@ The repository itself uses `local>marcusrbrown/renovate-config` preset, which in
 
 **Base Preset (`default.json`):**
 
-- Extends `github>bfra-me/renovate-config#v4`
+- Extends `github>bfra-me/renovate-config`, pinned to a release tag in `default.json`
 - Adds personal customizations
 - Sets schedule to "at any time"
 - Disables rate limiting
@@ -253,7 +253,7 @@ The repository itself uses `local>marcusrbrown/renovate-config` preset, which in
 - Auto-assigns and requests review from `marcusrbrown`
 - Groups semantic-release major updates
 - Fast-tracks personal project dependencies
-- Enforces minimum versions for preset itself (>=4.0.0)
+- Enforces minimum versions for preset itself (>=5.0.0)
 
 ### Testing Preset Changes
 
@@ -358,7 +358,7 @@ While this is not a monorepo, the presets can be used in monorepo contexts:
 
 1. **JSON vs JSON5**: Use `.json` for presets (consumed externally), `.json5` for local configs
 2. **Schema Validation**: Always include `$schema` for IDE autocompletion and validation
-3. **Preset Versioning**: Consumers should pin to major versions: `marcusrbrown/renovate-config#v4`
+3. **Preset Versioning**: Consumers who pin should use a released version tag, such as `marcusrbrown/renovate-config#5.2.17`
 4. **Testing Changes**: Test in separate repository before merging to avoid breaking consumers
 5. **Release Timing**: Releases happen automatically after merge to `main` - no manual intervention needed
 
