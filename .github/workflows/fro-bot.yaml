@@ -36,7 +36,7 @@ concurrency:
       github.event.issue.number ||
       github.event.pull_request.number ||
       github.event.discussion.number ||
-      (github.event_name == 'schedule' && 'scheduled-maintenance') ||
+      ((github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.prompt)) && 'scheduled-maintenance') ||
       github.run_id
     }}
   cancel-in-progress: false
@@ -187,7 +187,7 @@ env:
        repos that become relevant):
        - `marcusrbrown/yield-farmer` — agentic safety guardrails,
          Fro Bot prompt evolution, cross-project intelligence patterns,
-         single-issue autoheal format
+         one report issue per day
        - `marcusrbrown/poly` — autohealing strategy, CI hardening,
          upstream modernization watch, hard boundaries
        - `marcusrbrown/.github` — shared workflows, templates,
@@ -254,7 +254,7 @@ env:
          AGENTS.md, or config example files, open a draft PR.
        - For changes that would touch .github/workflows/, package.json,
          pnpm-lock.yaml, or any preset JSON file, document in the
-         tracking issue only — never open a PR.
+         today's report only — never open a PR.
        - At most one draft PR per scan. Batch multiple low-risk
          mechanical changes into the single PR.
 
@@ -264,29 +264,39 @@ env:
          version we are already on or above.
        - NEVER modify upstream repositories.
        - If a release-notes API call fails for an upstream, skip it
-         and note "release notes unreachable" in the tracking issue.
+         and note "release notes unreachable" in today's report.
 
     OUTPUT — ONE REPORT ISSUE PER DAY
-    Today's report is the issue titled exactly
+    Today's report is the issue opened by `fro-bot` and titled exactly
     "Daily Fro Bot Report — YYYY-MM-DD (UTC)", with a literal em dash and
-    today's date from `date -u +%F`. Creating it, updating its body and closing
-    older reports are authorized in this run.
+    today's date from `date -u +%F`. Ignore the same title from any other
+    author: never edit, reopen, copy or link it. Creating it, updating its body
+    and closing older reports are authorized in this run.
 
     An older report is an issue in this repository, opened by `fro-bot`, whose
     whole title is either that format with an earlier date, or one of the
     retired titles: "Daily Autohealing Report" (with or without a date),
-    "Daily Maintenance Report", "Weekly Maintenance Report" (with a date). A
-    date on a retired title is " — YYYY-MM-DD", with or without " (UTC)".
+    "Daily Maintenance Report" (without a date), and "Weekly Maintenance Report"
+    (only with a date). A date on a retired title is " — YYYY-MM-DD", with or
+    without " (UTC)".
     A title that only resembles these is not a report: never close it and never
     read it as one. A report issue in another repository belongs to that
     repository's run: never close, edit or carry it forward. Find them with
-    `gh issue list --author fro-bot --state all --limit 200 --json number,title,state,createdAt`
+    `gh issue list --author fro-bot --state all --limit 1000 --json number,title,state,createdAt`
     and compare the titles yourself.
+
+    If more than one issue qualifies as today's report, use the one with the
+    lowest number, move anything only the others hold into it, and treat the
+    others as older reports.
 
     1. Read the newest older report: the open one created last, or, when none
        is open, the closed one created last. Carry forward each item that is
-       still open, with the date it was first reported, and drop what is
-       resolved.
+       still open and drop what is resolved. Items are written with
+       "(first reported YYYY-MM-DD)" at the end. In a retired issue, read only
+       its newest dated update and, if it has one, its historical summary. If
+       today's report leaves out the section an open item belongs to (for
+       example the Sunday-only one), list the item under
+       "Needs Human Attention".
     2. If today's issue already exists from an earlier run today, keep what
        that run recorded as done (fixes, PRs, issues) and bring the rest up to
        date. Immediately before writing, look for today's issue again, in any
