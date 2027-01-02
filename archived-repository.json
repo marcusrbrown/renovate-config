@@ -3,13 +3,14 @@
   "description": "Configure Renovate for an archived repository.",
   "automerge": false,
   "dependencyDashboardApproval": false,
-  "dependencyDashboardAutoclose": true,
-  "dependencyDashboardHeader": "This issue belongs to a repository that is using the [archived-repository](https://github.com/marcusrbrown/renovate-config/blob/main/archived-repository.json) Renovate config preset and should be closed.",
-  "dependencyDashboardLabels": ["archived-repository"],
-  "dependencyDashboardTitle": "Renovate Dashboard",
+  "dependencyDashboard": {
+    "autoclose": true,
+    "header": "This issue belongs to a repository that is using the [archived-repository](https://github.com/marcusrbrown/renovate-config/blob/main/archived-repository.json) Renovate config preset and should be closed.",
+    "labels": ["archived-repository"],
+    "title": "Renovate Dashboard"
+  },
   "enabledManagers": ["npm"],
-  "includeForks": true,
-  "ignorePrAuthor": true,
+  "forkProcessing": "enabled",
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": []
